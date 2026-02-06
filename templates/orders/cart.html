@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart - Shoppy{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="font-size: 2.5rem; color: var(--secondary); margin: 2rem 0;">🛒 Shopping Cart</h1>
+
+    {% if cart.items.all %}
+    <div style="background: white; padding: 2rem; border-radius: 25px; box-shadow: var(--shadow); margin-bottom: 2rem;">
+        {% for item in cart.items.all %}
+        <div
+            style="display: grid; grid-template-columns: 100px 1fr auto auto; gap: 1.5rem; padding: 1.5rem; border-bottom: 1px solid var(--gray); align-items: center;">
+            {% if item.product.image %}
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                style="width: 100px; height: 100px; object-fit: cover; border-radius: 12px;">
+            {% else %}
+            <div
+                style="width: 100px; height: 100px; border-radius: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                🚴</div>
+            {% endif %}
+
+            <div>
+                <h3 style="font-size: 1.3rem; color: var(--secondary); margin-bottom: 0.5rem;">{{ item.product.name }}
+                </h3>
+                <p style="color: var(--gray-dark);">{{ item.product.category.name }}</p>
+                <p style="color: var(--primary); font-weight: 600; font-size: 1.2rem; margin-top: 0.5rem;">${{
+                    item.product.price }}</p>
+            </div>
+
+            <form method="post" action="{% url 'orders:update_cart' item.id %}"
+                style="display: flex; align-items: center; gap: 0.5rem;">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}"
+                    style="width: 70px; padding: 0.5rem; border: 2px solid var(--gray); border-radius: 8px; text-align: center;">
+                <button type="submit" class="btn-secondary" style="padding: 0.5rem 1rem;">Update</button>
+            </form>
+
+            <div style="text-align: right;">
+                <p style="font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem;">${{
+                    item.get_subtotal }}</p>
+                <a href="{% url 'orders:remove_from_cart' item.id %}" class="btn-danger"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem;">Remove</a>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div style="margin-top: 2rem; text-align: right;">
+            <p style="font-size: 1.5rem; color: var(--secondary); margin-bottom: 0.5rem;">Subtotal: <span
+                    style="color: var(--primary); font-weight: 700;">${{ cart.get_total }}</span></p>
+            <a href="{% url 'orders:checkout' %}" class="btn-primary"
+                style="margin-top: 1rem; padding: 1rem 2rem; font-size: 1.2rem;">Proceed to Checkout</a>
+        </div>
+    </div>
+    {% else %}
+    <div style="background: white; padding: 3rem; border-radius: 25px; box-shadow: var(--shadow); text-align: center;">
+        <p style="font-size: 1.5rem; color: var(--gray-dark); margin-bottom: 2rem;">Your cart is empty</p>
+        <a href="{% url 'products:list' %}" class="btn-primary">Continue Shopping</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    @media (max-width: 768px) {
+        div[style*="grid-template-columns: 100px 1fr auto auto"] {
+            grid-template-columns: 1fr !important;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}

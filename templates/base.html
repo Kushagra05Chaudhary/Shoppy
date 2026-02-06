@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Shoppy - Premium Bike Parts{% endblock %}</title>
+    <meta name="description" content="{% block description %}Premium bike parts and accessories for all your cycling needs{% endblock %}">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="{% url 'core:home' %}" class="logo">
+                <span class="logo-icon">🚴</span>
+                <span class="logo-text">Shoppy</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="{% url 'core:home' %}">Home</a></li>
+                <li><a href="{% url 'products:list' %}">Products</a></li>
+                <li><a href="{% url 'products:collections' %}">Collections</a></li>
+                <li><a href="{% url 'core:about' %}">About</a></li>
+                <li><a href="{% url 'core:contact' %}">Contact</a></li>
+                {% if user.is_staff %}
+                <li><a href="{% url 'adminpanel:dashboard' %}" class="admin-link">Admin Panel</a></li>
+                {% endif %}
+            </ul>
+            
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'orders:cart' %}" class="cart-btn">
+                        🛒 Cart <span class="cart-count">{{ cart_item_count }}</span>
+                    </a>
+                    <div class="dropdown">
+                        <button class="user-btn">{{ user.username }} ▼</button>
+                        <div class="dropdown-content">
+                            <a href="{% url 'users:profile' %}">Profile</a>
+                            <a href="{% url 'orders:order_history' %}">My Orders</a>
+                            <a href="{% url 'users:logout' %}">Logout</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{% url 'users:login' %}" class="btn-secondary">Login</a>
+                    <a href="{% url 'users:register' %}" class="btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+            <button class="close-alert" onclick="this.parentElement.remove()">×</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>About Shoppy</h3>
+                    <p>Premium bike parts and accessories for cyclists of all levels. Quality guaranteed.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'products:list' %}">Shop</a></li>
+                        <li><a href="{% url 'core:about' %}">About Us</a></li>
+                        <li><a href="{% url 'core:contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <p>Email: support@shoppy.com<br>
+                    Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Shoppy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

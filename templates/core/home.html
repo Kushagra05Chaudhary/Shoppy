@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Shoppy{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>🚴 Premium Bike Parts & Accessories</h1>
+        <p>Upgrade your ride with top-quality components</p>
+        <a href="{% url 'products:list' %}" class="btn-primary">Shop Now</a>
+    </div>
+
+    <!-- Featured Products -->
+    {% if featured_products %}
+    <section style="margin: 3rem 0;">
+        <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--secondary);">⭐ Featured Products</h2>
+        <div class="product-grid">
+            {% for product in featured_products %}
+            <a href="{% url 'products:detail' product.slug %}" style="text-decoration: none; color: inherit;">
+                <div class="product-card">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                    {% else %}
+                    <div class="product-image"
+                        style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 3rem;">
+                        🚴
+                    </div>
+                    {% endif %}
+                    <div class="product-info">
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p style="color: var(--gray-dark); margin-bottom: 0.5rem;">{{ product.category.name }}</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price">${{ product.price }}</span>
+                            {% if product.is_in_stock %}
+                            <span style="color: var(--success); font-size: 0.9rem;">✓ In Stock</span>
+                            {% else %}
+                            <span style="color: var(--error); font-size: 0.9rem;">Out of Stock</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Latest Products -->
+    {% if latest_products %}
+    <section style="margin: 3rem 0;">
+        <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--secondary);">🆕 Latest Arrivals</h2>
+        <div class="product-grid">
+            {% for product in latest_products %}
+            <a href="{% url 'products:detail' product.slug %}" style="text-decoration: none; color: inherit;">
+                <div class="product-card">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                    {% else %}
+                    <div class="product-image"
+                        style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; font-size: 3rem;">
+                        🚴
+                    </div>
+                    {% endif %}
+                    <div class="product-info">
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p style="color: var(--gray-dark); margin-bottom: 0.5rem;">{{ product.category.name }}</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="product-price">${{ product.price }}</span>
+                            {% if product.is_in_stock %}
+                            <span style="color: var(--success); font-size: 0.9rem;">✓ In Stock</span>
+                            {% else %}
+                            <span style="color: var(--error); font-size: 0.9rem;">Out of Stock</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- CTA Section -->
+    <div
+        style="background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%); color: white; padding: 3rem; border-radius: 25px; text-align: center; margin: 3rem 0;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to upgrade your bike?</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Browse our full catalog of premium parts</p>
+        <a href="{% url 'products:list' %}" class="btn-primary">Browse All Products</a>
+    </div>
+</div>
+{% endblock %}

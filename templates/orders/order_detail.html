@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Details - Shoppy{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div
+        style="max-width: 800px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 25px; box-shadow: var(--shadow);">
+        <h1 style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 0.5rem;">Order #{{ order.order_number }}
+        </h1>
+        <p style="color: var(--gray-dark); margin-bottom: 2rem;">Placed on {{ order.created_at|date:"F d, Y at h:i A" }}
+        </p>
+
+        <div style="background: var(--light); padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem;">
+            <p style="margin-bottom: 0.5rem;"><strong>Status:</strong>
+                <span
+                    style="display: inline-block; padding: 0.3rem 1rem; border-radius: 50px; font-weight: 600; background: {% if order.status == 'delivered' %}var(--success){% elif order.status == 'cancelled' %}var(--error){% else %}var(--warning){% endif %}; color: white; font-size: 0.9rem;">
+                    {{ order.get_status_display }}
+                </span>
+            </p>
+            <p style="margin-bottom: 0.5rem;"><strong>Shipping Address:</strong></p>
+            <p style="white-space: pre-line; padding-left: 1rem; color: var(--gray-dark);">{{ order.shipping_address }}
+            </p>
+        </div>
+
+        <h2 style="font-size: 1.8rem; color: var(--secondary); margin: 2rem 0 1rem;">Order Items</h2>
+        {% for item in order.items.all %}
+        <div
+            style="display: flex; justify-content: space-between; padding: 1.5rem 0; border-bottom: 1px solid var(--gray);">
+            <div>
+                <h3 style="font-size: 1.2rem; color: var(--secondary); margin-bottom: 0.5rem;">{{ item.product.name }}
+                </h3>
+                <p style="color: var(--gray-dark);">Quantity: {{ item.quantity }} × ${{ item.price }}</p>
+            </div>
+            <p style="font-size: 1.3rem; font-weight: 700; color: var(--primary);">${{ item.get_subtotal }}</p>
+        </div>
+        {% endfor %}
+
+        <div style="text-align: right; margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--gray);">
+            <p style="font-size: 1.8rem; font-weight: 700;">
+                <span style="color: var(--secondary);">Total:</span>
+                <span style="color: var(--primary);">${{ order.total }}</span>
+            </p>
+        </div>
+
+        <a href="{% url 'orders:order_history' %}" class="btn-secondary"
+            style="margin-top: 2rem; display: inline-block;">← Back to Orders</a>
+    </div>
+</div>
+{% endblock %}

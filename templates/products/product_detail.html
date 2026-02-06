@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - Shoppy{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="max-width: 1000px; margin: 2rem auto;">
+        <div
+            style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: white; padding: 2rem; border-radius: 25px; box-shadow: var(--shadow);">
+            <!-- Product Image -->
+            <div>
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                    style="width: 100%; border-radius: 20px; box-shadow: var(--shadow);">
+                {% else %}
+                <div
+                    style="width: 100%; height: 400px; border-radius: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 5rem;">
+                    🚴
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Product Info -->
+            <div>
+                <p style="color: var(--primary); font-weight: 600; margin-bottom: 0.5rem;">{{ product.category.name }}
+                </p>
+                <h1 style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;">{{ product.name }}</h1>
+                <p style="font-size: 2rem; color: var(--primary); font-weight: 700; margin-bottom: 1.5rem;">${{
+                    product.price }}</p>
+
+                <div style="background: var(--light); padding: 1rem; border-radius: 15px; margin-bottom: 1.5rem;">
+                    {% if product.is_in_stock %}
+                    <p style="color: var(--success); font-weight: 600;">✓ In Stock ({{ product.stock }} available)</p>
+                    {% else %}
+                    <p style="color: var(--error); font-weight: 600;">✗ Out of Stock</p>
+                    {% endif %}
+                </div>
+
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--gray-dark); margin-bottom: 2rem;">
+                    {{ product.description }}
+                </p>
+
+                {% if product.is_in_stock %}
+                {% if user.is_authenticated %}
+                <form method="post" action="{% url 'orders:add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.2rem; padding: 1rem;">
+                        🛒 Add to Cart
+                    </button>
+                </form>
+                {% else %}
+                <a href="{% url 'users:login' %}?next={{ request.path }}" class="btn-primary"
+                    style="display: block; text-align: center; width: 100%; font-size: 1.2rem; padding: 1rem;">
+                    Login to Purchase
+                </a>
+                {% endif %}
+                {% else %}
+                <button class="btn-secondary" style="width: 100%; font-size: 1.2rem; padding: 1rem;" disabled>
+                    Out of Stock
+                </button>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        {% if related_products %}
+        <div style="margin-top: 3rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--secondary);">Related Products</h2>
+            <div class="product-grid">
+                {% for related in related_products %}
+                <a href="{% url 'products:detail' related.slug %}" style="text-decoration: none; color: inherit;">
+                    <div class="product-card">
+                        {% if related.image %}
+                        <img src="{{ related.image.url }}" alt="{{ related.name }}" class="product-image">
+                        {% else %}
+                        <div class="product-image"
+                            style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; font-size: 3rem;">
+                            🚴</div>
+                        {% endif %}
+                        <div class="product-info">
+                            <h3 class="product-name">{{ related.name }}</h3>
+                            <span class="product-price">${{ related.price }}</span>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    @media (max-width: 768px) {
+        div[style*="grid-template-columns: 1fr 1fr"] {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+{% endblock %}

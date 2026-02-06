@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Shoppy{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div
+        style="max-width: 800px; margin: 2rem auto; padding: 2rem; background: white; border-radius: 25px; box-shadow: var(--shadow);">
+        <h1 style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem;">My Profile</h1>
+
+        <div style="background: var(--light); padding: 1.5rem; border-radius: 15px; margin-bottom: 1.5rem;">
+            <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>Username:</strong> {{ user.username }}</p>
+            <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>Email:</strong> {{ user.email }}</p>
+            {% if user.phone_number %}
+            <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>Phone:</strong> {{ user.phone_number }}</p>
+            {% endif %}
+            <p style="font-size: 1.1rem; margin-bottom: 0.5rem;"><strong>Member since:</strong> {{
+                user.date_joined|date:"F d, Y" }}</p>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <a href="{% url 'orders:order_history' %}" class="btn-primary">View My Orders</a>
+            <a href="{% url 'orders:cart' %}" class="btn-secondary">Go to Cart</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
